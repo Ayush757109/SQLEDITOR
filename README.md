@@ -1,32 +1,75 @@
-# CipherSQLStudio
+CipherSQLStudio
 
-A browser-based SQL learning platform where students practice SQL queries against pre-configured assignments with real-time execution and intelligent hints.
+CipherSQLStudio is a browser-based SQL learning platform that allows students to practice SQL queries against structured assignments using a real PostgreSQL sandbox. It provides real-time query execution, intelligent AI-powered hints, and progress tracking.
 
-## Project Structure
+Overview
 
-```
+CipherSQLStudio helps learners:
+
+Practice SQL in a safe sandbox environment
+
+Execute queries in real time
+
+Receive AI-generated hints (not solutions)
+
+Track query attempts and progress
+
+Work with realistic relational datasets
+
+Project Structure
 ciphersqlstudio/
-├── backend/          # Node.js + Express API server
-├── frontend/         # React + SCSS frontend
+├── backend/          # Node.js + Express API
+├── frontend/         # React + SCSS client
 └── README.md
-```
+Technology Stack
+Layer	Technology
+Frontend	React.js + SCSS
+Backend	Node.js + Express.js
+SQL Sandbox	Neon (Serverless PostgreSQL)
+Persistence	MongoDB Atlas
+Code Editor	Monaco Editor
+AI Hints	Anthropic Claude API
+Auth	JWT
+Architecture & Data Flow
+SQL Execution Flow
+User writes SQL → Clicks Execute  
+  → POST /api/queries/execute  
+    → Backend validates & sanitizes input  
+      → PostgreSQL (Neon) executes query  
+        → JSON response returned  
+          → React updates Results Panel
+AI Hint Flow
+User clicks "Get Hint"  
+  → POST /api/hints  
+    → Backend constructs prompt  
+      → Claude API processes request  
+        → Hint streamed back  
+          → Hint panel displays guidance
+Features
 
-## Technology Stack
+Structured SQL assignments (Easy → Hard)
 
-| Layer        | Technology              |
-|--------------|-------------------------|
-| Frontend     | React.js + Vanilla SCSS |
-| Backend      | Node.js + Express.js    |
-| SQL Sandbox  | Neon DB (serverless PostgreSQL) |
-| Persistence  | MongoDB (Atlas)         |
-| Code Editor  | Monaco Editor           |
-| LLM Hints    | Claude (Anthropic API)  |
+Monaco Editor integration
 
-## Quick Start
+Live query execution against PostgreSQL
 
-### 1. Clone & Install
+Assignment-based sample datasets
 
-```bash
+AI-powered hints (guidance only, never direct answers)
+
+JWT-based authentication
+
+Query attempt history stored in MongoDB
+
+Mobile-first responsive design (320px → 1280px+)
+
+Secure environment variable handling
+
+Local Development Setup
+1. Clone Repository
+git clone <your-repo-url>
+cd ciphersqlstudio
+2. Install Dependencies
 # Backend
 cd backend
 npm install
@@ -34,67 +77,67 @@ npm install
 # Frontend
 cd ../frontend
 npm install
-```
-
-### 2. Configure Environment
-
-```bash
-# Backend
+3. Configure Environment Variables
+Backend
 cp .env.example .env
-# Fill in your DB credentials and API keys
 
-# Frontend
+Update .env with:
+
+DATABASE_URL (Neon)
+
+MONGODB_URI (Atlas)
+
+ANTHROPIC_API_KEY
+
+JWT_SECRET
+
+Frontend
 cp .env.example .env
-# Fill in your API base URL
-```
 
-### 3. Database Setup
+Add:
 
-```bash
-# Neon DB: get DATABASE_URL from https://console.neon.tech
-# Paste it in backend/.env, then run:
+REACT_APP_API_BASE_URL=http://localhost:5000
+
+4. Database Setup
+
+Get your Neon PostgreSQL connection string from:
+https://console.neon.tech
+
+Then:
+
 cd backend
 npm run db:setup
 
-# MongoDB: Atlas connection string in .env is sufficient
-```
+MongoDB Atlas requires only the connection string in .env.
 
-### 4. Run
+5. Run the Application
+# Backend (http://localhost:5000)
+cd backend
+npm run dev
 
-```bash
-# Backend (port 5000)
-cd backend && npm run dev
+# Frontend (http://localhost:3000)
+cd frontend
+npm start
+Security Notes
 
-# Frontend (port 3000)
-cd frontend && npm start
-```
+.env files are excluded via .gitignore
 
-## Data Flow
+SQL queries are validated and sanitized server-side
 
-```
-User types SQL → clicks "Execute"
-  → React calls POST /api/queries/execute
-    → Express middleware validates & sanitizes SQL
-      → pg client runs query on PostgreSQL sandbox
-        → Results returned as JSON
-          → React state updates
-            → Results panel re-renders
+Hints never return full answers
 
-User clicks "Get Hint"
-  → React calls POST /api/hints
-    → Express builds engineered prompt
-      → Anthropic Claude API called
-        → Hint text streamed back
-          → HintPanel displays guidance
-```
+JWT-based authentication protects user routes
 
-## Features
+Future Improvements
 
-- Assignment listing with difficulty levels
-- Monaco Editor for SQL writing
-- Real-time query execution against PostgreSQL
-- Sample data viewer per assignment
-- AI hints (guidance only, never solutions)
-- User authentication (JWT)
-- Query attempt history (MongoDB)
-- Mobile-first responsive design (320px → 1280px+)
+Instructor dashboard
+
+Leaderboard system
+
+Query performance insights
+
+Timed challenges
+
+Deployment to Vercel + Railway/Render
+
+Docker support
