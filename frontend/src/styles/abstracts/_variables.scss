@@ -1,0 +1,70 @@
+// ─── Color Palette ──────────────────────────────────────────
+$color-bg-base:        #0a0e1a;
+$color-bg-surface:     #0f172a;
+$color-bg-elevated:    #111827;
+$color-bg-card:        #111827;
+$color-bg-input:       #0d1117;
+$color-bg-code:        #0d1117;
+
+$color-border:         #1e293b;
+$color-border-strong:  #334155;
+
+$color-text-primary:   #f1f5f9;
+$color-text-secondary: #cbd5e1;
+$color-text-muted:     #64748b;
+$color-text-faint:     #374151;
+
+$color-accent:         #3b82f6;
+$color-accent-light:   #60a5fa;
+$color-accent-hover:   #2563eb;
+
+$color-success:        #4ade80;
+$color-success-bg:     #1a3a2a;
+$color-success-border: #166534;
+
+$color-warning:        #fbbf24;
+$color-warning-bg:     #3a2e1a;
+$color-warning-border: #92400e;
+
+$color-error:          #f87171;
+$color-error-bg:       #1a0a0a;
+$color-error-border:   #7f1d1d;
+
+$color-easy:           #4ade80;
+$color-easy-bg:        #1a3a2a;
+$color-easy-border:    #166534;
+
+$color-medium:         #fbbf24;
+$color-medium-bg:      #3a2e1a;
+$color-medium-border:  #92400e;
+
+$color-hard:           #f87171;
+$color-hard-bg:        #3a1a1a;
+$color-hard-border:    #991b1b;
+
+// ─── Typography ─────────────────────────────────────────────
+$font-mono:   'IBM Plex Mono', 'Fira Code', 'Cascadia Code', monospace;
+$font-sans:   system-ui, -apple-system, sans-serif;
+$font-editor: 'Fira Code', 'Cascadia Code', monospace;
+
+// ─── Spacing ────────────────────────────────────────────────
+$spacing-xs:  4px;
+$spacing-sm:  8px;
+$spacing-md:  16px;
+$spacing-lg:  24px;
+$spacing-xl:  40px;
+
+// ─── Breakpoints ────────────────────────────────────────────
+$bp-mobile:  320px;
+$bp-tablet:  641px;
+$bp-desktop: 1024px;
+$bp-wide:    1281px;
+
+// ─── Border Radius ──────────────────────────────────────────
+$radius-sm:  4px;
+$radius-md:  8px;
+$radius-lg:  12px;
+
+// ─── Shadows ────────────────────────────────────────────────
+$shadow-card:  0 2px 12px rgba(0, 0, 0, 0.5);
+$shadow-panel: 0 4px 24px rgba(0, 0, 0, 0.6);

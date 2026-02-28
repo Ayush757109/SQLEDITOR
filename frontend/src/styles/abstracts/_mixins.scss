@@ -1,0 +1,101 @@
+@use 'variables' as *;
+
+// ─── Responsive Breakpoints ──────────────────────────────────
+@mixin mobile {
+  @media (min-width: #{$bp-mobile}) { @content; }
+}
+@mixin tablet {
+  @media (min-width: #{$bp-tablet}) { @content; }
+}
+@mixin desktop {
+  @media (min-width: #{$bp-desktop}) { @content; }
+}
+@mixin wide {
+  @media (min-width: #{$bp-wide}) { @content; }
+}
+
+// ─── Flex helpers ───────────────────────────────────────────
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// ─── Typography ─────────────────────────────────────────────
+@mixin label-caps {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-family: $font-mono;
+  color: $color-text-muted;
+}
+
+@mixin mono-text {
+  font-family: $font-mono;
+  letter-spacing: 0.3px;
+}
+
+// ─── Difficulty Badge ────────────────────────────────────────
+@mixin difficulty-badge($text, $bg, $border) {
+  color: $text;
+  background: $bg;
+  border: 1px solid $border;
+  padding: 2px 10px;
+  border-radius: $radius-sm;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-family: $font-mono;
+}
+
+// ─── Card ───────────────────────────────────────────────────
+@mixin surface-card {
+  background: $color-bg-card;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+}
+
+// ─── Scroll container ───────────────────────────────────────
+@mixin scrollable {
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: $color-border $color-bg-surface;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+  &::-webkit-scrollbar-track {
+    background: $color-bg-surface;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: $color-border-strong;
+    border-radius: 2px;
+  }
+}
+
+// ─── Button reset ───────────────────────────────────────────
+@mixin btn-reset {
+  appearance: none;
+  border: none;
+  cursor: pointer;
+  background: none;
+  padding: 0;
+  font: inherit;
+  outline: none;
+}
+
+// ─── Focus visible ──────────────────────────────────────────
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: 2px;
+  }
+}

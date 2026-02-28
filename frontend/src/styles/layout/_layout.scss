@@ -1,0 +1,92 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// ─── App shell ───────────────────────────────────────────────
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+// ─── Top Navigation ──────────────────────────────────────────
+.navbar {
+  background: $color-bg-surface;
+  border-bottom: 1px solid $color-border;
+  padding: $spacing-sm $spacing-md;
+  @include flex-between;
+  gap: $spacing-md;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+
+  &__logo {
+    @include flex-center;
+    gap: $spacing-sm;
+    font-size: 18px;
+    font-weight: 700;
+    color: $color-text-primary;
+    text-decoration: none;
+
+    &-icon {
+      color: $color-accent-light;
+      filter: drop-shadow(0 0 6px #{$color-accent});
+      font-size: 20px;
+    }
+
+    &-accent {
+      color: $color-accent-light;
+    }
+
+    @include tablet {
+      font-size: 20px;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+  }
+}
+
+// ─── Attempt page two-column layout ──────────────────────────
+.attempt-layout {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  flex-direction: column;   // stacked on mobile
+
+  @include desktop {
+    flex-direction: row;    // side by side on desktop
+  }
+}
+
+.question-panel {
+  @include scrollable;
+  padding: $spacing-md;
+  border-bottom: 1px solid $color-border;
+
+  @include desktop {
+    width: 340px;
+    min-width: 300px;
+    flex-shrink: 0;
+    border-bottom: none;
+    border-right: 1px solid $color-border;
+    background: $color-bg-surface;
+  }
+
+  @include wide {
+    width: 380px;
+  }
+}
+
+.editor-area {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: $spacing-md;
+  gap: $spacing-md;
+}

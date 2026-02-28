@@ -1,0 +1,687 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// ─── Home / Assignment List Page ─────────────────────────────
+
+.home-page {
+  padding-bottom: 60px;
+}
+
+.home-hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+  border-bottom: 1px solid $color-border;
+  padding: $spacing-xl $spacing-md 32px;
+  text-align: center;
+
+  &__logo {
+    @include flex-center;
+    gap: $spacing-sm;
+    margin-bottom: $spacing-sm;
+
+    &-icon {
+      font-size: 28px;
+      color: $color-accent-light;
+      filter: drop-shadow(0 0 8px #{$color-accent});
+    }
+
+    &-text {
+      font-size: 24px;
+      font-weight: 700;
+      color: $color-text-primary;
+
+      @include tablet {
+        font-size: 28px;
+      }
+    }
+  }
+
+  &__tagline {
+    color: $color-text-muted;
+    font-size: 13px;
+    letter-spacing: 1px;
+
+    @include tablet {
+      font-size: 14px;
+    }
+  }
+}
+
+.stats-row {
+  display: flex;
+  justify-content: center;
+  gap: $spacing-md;
+  padding: $spacing-lg $spacing-md 0;
+
+  &__card {
+    @include surface-card;
+    padding: 12px 20px;
+    text-align: center;
+    min-width: 80px;
+  }
+
+  &__num {
+    display: block;
+    font-size: 22px;
+    font-weight: 700;
+    color: $color-accent-light;
+    font-family: $font-mono;
+  }
+
+  &__label {
+    @include label-caps;
+    font-size: 9px;
+  }
+}
+
+.assignments-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $spacing-md;
+  padding: $spacing-lg $spacing-md;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include desktop {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @include wide {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+// ─── Attempt Page ────────────────────────────────────────────
+
+.attempt-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.attempt-nav {
+  background: $color-bg-surface;
+  border-bottom: 1px solid $color-border;
+  padding: 10px $spacing-md;
+  @include flex-between;
+  gap: $spacing-md;
+  flex-shrink: 0;
+
+  &__right {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+  }
+}
+
+// ─── Question Panel ──────────────────────────────────────────
+
+.question {
+  &__title {
+    font-size: 15px;
+    font-weight: 700;
+    color: $color-text-primary;
+    margin-bottom: $spacing-md;
+
+    @include tablet {
+      font-size: 16px;
+    }
+  }
+
+  &__box {
+    background: $color-bg-base;
+    border: 1px solid $color-border;
+    border-left: 3px solid $color-accent;
+    border-radius: $radius-md;
+    padding: 12px 14px;
+    margin-bottom: $spacing-md;
+  }
+
+  &__text {
+    font-size: 13px;
+    color: $color-text-secondary;
+    line-height: 1.8;
+    font-family: $font-sans;
+  }
+
+  &__concepts {
+    margin-bottom: $spacing-md;
+
+    &-label {
+      @include label-caps;
+      margin-bottom: $spacing-sm;
+    }
+
+    &-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+  }
+}
+
+// ─── Panel toggle (mobile) ───────────────────────────────────
+
+.panel-toggle {
+  display: flex;
+  gap: $spacing-xs;
+  margin-bottom: $spacing-md;
+
+  @include desktop {
+    display: none;
+  }
+
+  &__btn {
+    @include btn-reset;
+    @include focus-ring;
+    flex: 1;
+    background: $color-bg-elevated;
+    border: 1px solid $color-border;
+    color: $color-text-muted;
+    padding: 8px 4px;
+    border-radius: $radius-md;
+    font-size: 11px;
+    font-family: $font-mono;
+    min-height: 40px;
+    transition: all 0.15s;
+
+    &--active {
+      background: #1e3a5f;
+      border-color: #2563eb;
+      color: #93c5fd;
+    }
+  }
+}
+
+// ─── Schema Viewer ───────────────────────────────────────────
+
+.schema-viewer {
+  background: $color-bg-base;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  overflow: hidden;
+
+  &__tabs {
+    display: flex;
+    border-bottom: 1px solid $color-border;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar { display: none; }
+  }
+
+  &__tab {
+    @include btn-reset;
+    border-right: 1px solid $color-border;
+    color: $color-text-muted;
+    padding: 8px 12px;
+    font-size: 11px;
+    font-family: $font-mono;
+    white-space: nowrap;
+    transition: all 0.15s;
+    min-height: 36px;
+
+    &--active {
+      background: $color-bg-surface;
+      color: $color-accent-light;
+      border-bottom: 2px solid $color-accent;
+    }
+
+    &:hover:not(&--active) {
+      color: $color-text-secondary;
+      background: $color-bg-elevated;
+    }
+  }
+
+  &__data {
+    overflow: auto;
+    max-height: 240px;
+    @include scrollable;
+  }
+}
+
+// ─── SQL Editor ──────────────────────────────────────────────
+
+.sql-editor {
+  background: $color-bg-code;
+  border: 1px solid #21262d;
+  border-radius: $radius-md;
+  overflow: hidden;
+  flex-shrink: 0;
+
+  &__header {
+    background: #161b22;
+    border-bottom: 1px solid #21262d;
+    padding: 8px 12px;
+    @include flex-between;
+  }
+
+  &__label {
+    @include label-caps;
+    color: #8b949e;
+  }
+
+  &__dots {
+    display: flex;
+    gap: 5px;
+  }
+
+  &__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  &__body {
+    position: relative;
+    display: flex;
+  }
+
+  &__line-numbers {
+    width: 40px;
+    background: $color-bg-code;
+    border-right: 1px solid #21262d;
+    padding: 12px 0;
+    flex-shrink: 0;
+    pointer-events: none;
+  }
+
+  &__line-num {
+    font-size: 11px;
+    color: #484f58;
+    text-align: right;
+    padding-right: 8px;
+    line-height: 20px;
+    font-family: $font-mono;
+  }
+
+  &__textarea {
+    flex: 1;
+    background: transparent;
+    color: #e6edf3;
+    border: none;
+    outline: none;
+    padding: 12px;
+    font-family: $font-editor;
+    font-size: 13px;
+    line-height: 20px;
+    resize: vertical;
+    min-height: 180px;
+    caret-color: $color-accent-light;
+    letter-spacing: 0.3px;
+    width: 100%;
+
+    &::placeholder {
+      color: #374151;
+    }
+
+    @include tablet {
+      min-height: 200px;
+    }
+  }
+}
+
+// ─── Editor actions bar ──────────────────────────────────────
+
+.editor-actions {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  flex-wrap: wrap;
+
+  &__shortcut {
+    display: none;
+    color: $color-text-faint;
+    font-size: 11px;
+    font-family: $font-mono;
+
+    @include tablet {
+      display: inline;
+    }
+  }
+
+  &__spacer { flex: 1; }
+}
+
+// ─── Results Panel ───────────────────────────────────────────
+
+.results-panel {
+  background: $color-bg-code;
+  border: 1px solid #21262d;
+  border-radius: $radius-md;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 180px;
+  flex: 1;
+
+  &__header {
+    background: #161b22;
+    border-bottom: 1px solid #21262d;
+    padding: 6px 12px;
+    @include flex-between;
+  }
+
+  &__title {
+    @include label-caps;
+    color: #8b949e;
+  }
+
+  &__body {
+    @include scrollable;
+    flex: 1;
+    overflow-x: auto;
+  }
+
+  &__meta {
+    padding: 6px 12px;
+    border-bottom: 1px solid #21262d;
+  }
+}
+
+// ─── Hint Overlay ────────────────────────────────────────────
+
+.hint-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  @include flex-center;
+  padding: $spacing-md;
+  z-index: 100;
+  animation: fadeIn 0.2s ease;
+}
+
+.hint-panel {
+  @include surface-card;
+  border-top: 3px solid $color-warning;
+  border-color: #1e3a5f;
+  border-top-color: $color-warning;
+  max-width: 540px;
+  width: 100%;
+  animation: slideUp 0.25s ease;
+  box-shadow: $shadow-panel;
+
+  &__header {
+    padding: 14px $spacing-md;
+    border-bottom: 1px solid $color-border;
+    @include flex-between;
+  }
+
+  &__title {
+    font-size: 14px;
+    font-weight: 700;
+    color: $color-warning;
+    font-family: $font-mono;
+  }
+
+  &__close {
+    @include btn-reset;
+    color: $color-text-muted;
+    font-size: 16px;
+    line-height: 1;
+    padding: 4px;
+
+    &:hover { color: $color-text-secondary; }
+  }
+
+  &__body {
+    padding: $spacing-lg;
+    min-height: 80px;
+  }
+
+  &__text {
+    color: $color-text-secondary;
+    font-size: 14px;
+    line-height: 1.8;
+    font-family: $font-sans;
+  }
+
+  &__footer {
+    padding: 10px $spacing-md;
+    border-top: 1px solid $color-border;
+    background: $color-bg-surface;
+    font-size: 11px;
+    color: $color-text-muted;
+    font-family: $font-mono;
+  }
+}
+
+// ─── Auth page ───────────────────────────────────────────────
+
+.auth-page {
+  @include flex-center;
+  min-height: 100vh;
+  padding: $spacing-md;
+  background: $color-bg-base;
+}
+
+.auth-card {
+  @include surface-card;
+  width: 100%;
+  max-width: 420px;
+  padding: $spacing-xl $spacing-lg;
+  box-shadow: $shadow-panel;
+
+  &__title {
+    font-size: 20px;
+    font-weight: 700;
+    color: $color-text-primary;
+    margin-bottom: $spacing-xs;
+    font-family: $font-mono;
+  }
+
+  &__subtitle {
+    color: $color-text-muted;
+    font-size: 13px;
+    margin-bottom: $spacing-xl;
+    font-family: $font-sans;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+  }
+
+  &__link {
+    margin-top: $spacing-md;
+    text-align: center;
+    font-size: 13px;
+    color: $color-text-muted;
+  }
+}
+
+// ─── Solution Panel ──────────────────────────────────────────
+
+.solution-panel {
+  background: $color-bg-base;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  padding: $spacing-md;
+  margin-top: $spacing-md;
+
+  &--idle {
+    border-color: $color-border;
+    text-align: center;
+  }
+
+  &--confirm {
+    border-color: $color-warning-border;
+    background: $color-warning-bg;
+  }
+
+  &--revealed {
+    border-color: $color-success-border;
+    background: $color-success-bg;
+    border-left: 3px solid $color-success;
+  }
+
+  &__warning {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    justify-content: center;
+    margin-bottom: $spacing-md;
+
+    &-icon { font-size: 16px; }
+
+    &-text {
+      color: $color-text-muted;
+      font-size: 12px;
+      font-family: $font-sans;
+    }
+  }
+
+  &__confirm-text {
+    color: $color-warning;
+    font-size: 13px;
+    margin-bottom: $spacing-md;
+    font-family: $font-sans;
+    line-height: 1.5;
+  }
+
+  &__confirm-actions {
+    display: flex;
+    gap: $spacing-sm;
+    flex-wrap: wrap;
+  }
+
+  &__header {
+    @include flex-between;
+    margin-bottom: $spacing-sm;
+    flex-wrap: wrap;
+    gap: $spacing-xs;
+  }
+
+  &__title {
+    font-size: 13px;
+    font-weight: 700;
+    color: $color-success;
+    font-family: $font-mono;
+  }
+
+  &__subtitle {
+    font-size: 11px;
+    color: $color-text-muted;
+    font-family: $font-sans;
+  }
+
+  &__code-wrap {
+    position: relative;
+    background: $color-bg-code;
+    border: 1px solid #21262d;
+    border-radius: $radius-md;
+    overflow: hidden;
+    margin-bottom: $spacing-sm;
+  }
+
+  &__code {
+    padding: $spacing-md;
+    font-family: $font-editor;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #e6edf3;
+    white-space: pre;
+    overflow-x: auto;
+    @include scrollable;
+
+    @include tablet {
+      font-size: 13px;
+    }
+  }
+
+  &__copy-btn {
+    @include btn-reset;
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: $color-bg-elevated;
+    border: 1px solid $color-border;
+    border-radius: $radius-sm;
+    padding: 4px 8px;
+    font-size: 12px;
+    opacity: 0.7;
+    transition: opacity 0.15s;
+
+    &:hover { opacity: 1; }
+  }
+
+  &__note {
+    font-size: 11px;
+    color: $color-text-muted;
+    font-family: $font-sans;
+    line-height: 1.5;
+    font-style: italic;
+  }
+}
+
+// Solution button variant
+.btn--solution {
+  background: #1a2a1a;
+  border: 1px solid $color-success-border;
+  color: $color-success;
+  padding: 8px 16px;
+  border-radius: $radius-md;
+  cursor: pointer;
+  font-size: 12px;
+  font-family: $font-mono;
+  font-weight: 600;
+  min-height: 44px;
+  transition: all 0.15s;
+
+  @include focus-ring;
+
+  &:hover {
+    background: $color-success-bg;
+    border-color: $color-success;
+  }
+
+  @include tablet {
+    min-height: 36px;
+  }
+}
+
+.attempts-list {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  max-height: 300px;
+  @include scrollable;
+
+  &__item {
+    @include surface-card;
+    padding: $spacing-sm $spacing-md;
+    font-size: 12px;
+    font-family: $font-mono;
+    cursor: pointer;
+    transition: border-color 0.15s;
+
+    &:hover {
+      border-color: $color-accent;
+    }
+
+    &--success { border-left: 2px solid $color-success; }
+    &--error   { border-left: 2px solid $color-error; }
+  }
+
+  &__query {
+    color: $color-text-muted;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  &__meta {
+    display: flex;
+    gap: $spacing-sm;
+    margin-top: 4px;
+    color: $color-text-faint;
+    font-size: 10px;
+  }
+}
